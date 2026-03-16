@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+yarn-error.log*
+dist/
+build/
+.env
+.env.*
+*.sqlite
+*.sqlite3
+docker-data/
+.docker/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    container_name: poc-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - sqlite_data:/app/data
+    command: npm run dev
+
+  frontend:
+    build: ./frontend
+    container_name: poc-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+    - VITE_API_PROXY_TARGET=http://backend:3000
+    command: npm run dev
+    depends_on:
+      - backend
+
+volumes:
+  sqlite_data:
